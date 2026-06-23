@@ -1,0 +1,417 @@
+/* ============================================================
+   幸运智选 (Lucky Choice) Admin - Stitch 精确设计系统
+   管理端设计稿参考：lucky_choice_admin/DESIGN.md + 6页code.html
+   ============================================================ */
+
+:root {
+  /* Brand Colors */
+  --primary: #ab3500;
+  --on-primary: #ffffff;
+  --primary-container: #ff6b35;
+  --on-primary-container: #5f1900;
+  --primary-fixed: #ffdbd0;
+  --primary-fixed-dim: #ffb59d;
+
+  --secondary: #585e6c;
+  --on-secondary: #ffffff;
+  --secondary-container: #dde2f3;
+  --on-secondary-container: #5e6473;
+
+  --tertiary: #545f72;
+  --tertiary-container: #8f9aaf;
+
+  /* Surfaces */
+  --surface: #f7fafc;
+  --surface-dim: #d7dadc;
+  --surface-bright: #f7fafc;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f1f4f6;
+  --surface-container: #ebeef0;
+  --surface-container-high: #e5e9eb;
+  --surface-container-highest: #e0e3e5;
+  --surface-variant: #e0e3e5;
+  --bg-app: #f7fafc;
+
+  /* Text */
+  --on-surface: #181c1e;
+  --on-surface-variant: #594139;
+  --inverse-surface: #2d3133;
+  --inverse-on-surface: #eef1f3;
+
+  /* Sidebar */
+  --sidebar-bg: #1a202c;
+  --sidebar-width: 260px;
+
+  /* Functional */
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+  --success: #38a169;
+  --warning: #d69e2e;
+  --outline: #8d7168;
+  --outline-variant: #e1bfb5;
+  --divider: #e2e8f0;
+
+  /* Typography */
+  --font-display: 'Hanken Grotesk', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --spacing-base: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --container-max: 1440px;
+
+  /* Border Radius */
+  --radius-sm: 2px;
+  --radius-default: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 999px;
+}
+
+/* ============================================================
+   Global
+   ============================================================ */
+body {
+  font-family: var(--font-body);
+  background: var(--bg-app);
+  color: var(--on-surface);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+
+.headline-md {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+
+.headline-sm {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.body-md {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.body-sm {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.label-md {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.label-sm {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+}
+
+.data-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+/* ============================================================
+   Admin Card (Stitch: white, 1px border, no shadow)
+   ============================================================ */
+.admin-card {
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+}
+
+/* ============================================================
+   Stat Card (Dashboard)
+   ============================================================ */
+.stat-card-admin {
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+}
+
+.stat-card-admin .stat-value {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--primary-container);
+  line-height: 40px;
+}
+
+/* ============================================================
+   Admin Button
+   ============================================================ */
+.btn-admin-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: var(--primary-container);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-default);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, box-shadow .2s;
+}
+.btn-admin-primary:hover { background: #e55a20; }
+.btn-admin-primary:active { background: #cc4a10; }
+
+.btn-admin-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: #fff;
+  color: var(--secondary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-default);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+}
+.btn-admin-secondary:hover { background: var(--surface-container-low); }
+
+/* ============================================================
+   Admin Table (Stitch: zebra, sticky header)
+   ============================================================ */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+}
+.admin-table thead { position: sticky; top: 0; z-index: 2; }
+.admin-table th {
+  background: var(--surface-container-lowest);
+  padding: 12px var(--spacing-md);
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  border-bottom: 2px solid var(--divider);
+  white-space: nowrap;
+}
+.admin-table td {
+  padding: 12px var(--spacing-md);
+  font-size: 13px;
+  color: var(--on-surface);
+  border-bottom: 1px solid var(--divider);
+}
+.admin-table tbody tr:nth-child(even) { background: #f8fafc; }
+.admin-table tbody tr:hover { background: var(--surface-container-low); }
+
+/* ============================================================
+   Form Input (Stitch)
+   ============================================================ */
+.admin-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-default);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--on-surface);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  box-sizing: border-box;
+}
+.admin-input:focus {
+  border-color: var(--primary-container);
+  box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.12);
+}
+.admin-input::placeholder { color: #a0aec0; }
+
+.admin-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  color: var(--secondary);
+  margin-bottom: 6px;
+}
+
+/* ============================================================
+   Tags / Badges
+   ============================================================ */
+.admin-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.admin-tag--success { background: #e6fffa; color: #2c7a4b; }
+.admin-tag--warning { background: #fefcbf; color: #975a16; }
+.admin-tag--danger { background: #fff5f5; color: #c53030; }
+.admin-tag--info { background: #ebf4ff; color: #2a4365; }
+.admin-tag--neutral { background: var(--surface-container-low); color: var(--secondary); }
+
+/* ============================================================
+   Sidebar
+   ============================================================ */
+.sidebar-admin {
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.sidebar-admin .sidebar-logo {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.sidebar-admin .sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px var(--spacing-lg);
+  color: rgba(255,255,255,.55);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+  border-left: 3px solid transparent;
+  text-decoration: none;
+}
+.sidebar-admin .sidebar-nav-item:hover { color: #fff; background: rgba(255,255,255,.06); }
+.sidebar-admin .sidebar-nav-item--active {
+  color: #fff;
+  background: rgba(255,107,53,.15);
+  border-left-color: var(--primary-container);
+}
+.sidebar-admin .sidebar-nav-item .material-symbols-outlined { font-size: 20px; }
+
+/* ============================================================
+   Page Header
+   ============================================================ */
+.page-header-admin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+.page-header-admin h2 { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin: 0; }
+
+/* ============================================================
+   Dialog/Modal (Stitch)
+   ============================================================ */
+.admin-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.admin-dialog {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  max-width: 600px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,.15);
+}
+.admin-dialog-header { padding: var(--spacing-lg) var(--spacing-lg) 0; }
+.admin-dialog-header h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; margin: 0; }
+.admin-dialog-body { padding: var(--spacing-lg); }
+.admin-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg);
+}
+
+/* ============================================================
+   Pagination
+   ============================================================ */
+.admin-pagination {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--spacing-md);
+}
+.admin-pagination button {
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-default);
+  background: #fff;
+  font-size: 13px;
+  color: var(--secondary);
+  cursor: pointer;
+  transition: all .15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.admin-pagination button:hover { background: var(--surface-container-low); }
+.admin-pagination button.active { background: var(--primary-container); color: #fff; border-color: var(--primary-container); }
+</style>

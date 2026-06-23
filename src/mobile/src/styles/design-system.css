@@ -1,0 +1,339 @@
+/* ============================================================
+   幸运智选 (Lucky Choice) - Stitch 精确设计系统
+   参考 Stitch 导出 DESIGN.md + 10 页 code.html
+   ============================================================ */
+
+:root {
+  /* ---------- Brand Colors ---------- */
+  --primary: #ab3500;
+  --on-primary: #ffffff;
+  --primary-container: #ff6b35;
+  --on-primary-container: #5f1900;
+  --primary-fixed: #ffdbd0;
+  --primary-fixed-dim: #ffb59d;
+
+  --secondary: #9f4119;
+  --on-secondary: #ffffff;
+  --secondary-container: #fd885b;
+  --on-secondary-container: #702400;
+
+  --tertiary: #ad3301;
+  --tertiary-container: #fe6c3c;
+
+  /* ---------- Surface / Background ---------- */
+  --surface: #f9f9ff;
+  --surface-dim: #d1daef;
+  --surface-bright: #f9f9ff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f0f3ff;
+  --surface-container: #e7eeff;
+  --surface-container-high: #dfe8fd;
+  --surface-container-highest: #dae3f7;
+  --bg-app: #F5F7FA;
+  --bg-card: #FFFFFF;
+
+  /* ---------- Text ---------- */
+  --on-surface: #131c2a;
+  --on-surface-variant: #594139;
+  --text-secondary: #6B7A8F;
+  --inverse-surface: #283140;
+  --inverse-on-surface: #ecf1ff;
+
+  /* ---------- Lottery Colors ---------- */
+  --double-ball-red: #E53E3E;
+  --double-ball-blue: #3182CE;
+  --super-lotto-front: #D69E2E;
+  --super-lotto-back: #38A169;
+
+  /* ---------- Functional ---------- */
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+  --outline: #8d7168;
+  --outline-variant: #e1bfb5;
+  --divider: #E8EDF3;
+
+  /* ---------- Typography (Inter) ---------- */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* ---------- Spacing ---------- */
+  --page-margin: 20px;
+  --element-gap: 12px;
+  --card-padding: 16px;
+  --section-gap: 24px;
+
+  /* ---------- Border Radius ---------- */
+  --radius-sm: 4px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================================
+   Global
+   ============================================================ */
+body {
+  font-family: var(--font-family);
+  background: var(--bg-app);
+  color: var(--on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   3D Lottery Balls
+   ============================================================ */
+.stitch-ball {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+  user-select: none;
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stitch-ball:active {
+  transform: scale(0.9);
+}
+
+.stitch-ball--red {
+  background: var(--double-ball-red);
+  box-shadow: 0 2px 6px rgba(229, 62, 62, 0.25), inset 0 -2px 3px rgba(0,0,0,0.1);
+}
+
+.stitch-ball--blue {
+  background: var(--double-ball-blue);
+  box-shadow: 0 2px 6px rgba(49, 130, 206, 0.25), inset 0 -2px 3px rgba(0,0,0,0.1);
+}
+
+.stitch-ball--gold {
+  background: var(--super-lotto-front);
+  box-shadow: 0 2px 6px rgba(214, 158, 46, 0.25), inset 0 -2px 3px rgba(0,0,0,0.1);
+}
+
+.stitch-ball--green {
+  background: var(--super-lotto-back);
+  box-shadow: 0 2px 6px rgba(56, 161, 105, 0.25), inset 0 -2px 3px rgba(0,0,0,0.1);
+}
+
+.stitch-ball--sm {
+  width: 30px;
+  height: 30px;
+  font-size: 12px;
+}
+
+.stitch-ball--lg {
+  width: 42px;
+  height: 42px;
+  font-size: 16px;
+}
+
+.stitch-ball::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  width: 10px;
+  height: 5px;
+  background: rgba(255,255,255,0.35);
+  border-radius: 50%;
+  transform: rotate(-30deg);
+}
+
+/* ============================================================
+   Headings
+   ============================================================ */
+.headline-lg {
+  font-family: var(--font-family);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.headline-lg-mobile {
+  font-family: var(--font-family);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.card-title {
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.body-md {
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.label-sm {
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+}
+
+.number-display {
+  font-family: var(--font-family);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+/* ============================================================
+   Cards (Stitch style: white, radius-lg, shadow-card)
+   ============================================================ */
+.stitch-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--card-padding);
+  box-shadow: var(--shadow-card);
+}
+
+/* ============================================================
+   Gradient Button (Primary Container style)
+   ============================================================ */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, var(--primary-container), #ff8a5c);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 16px rgba(255, 107, 53, 0.25);
+}
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* ============================================================
+   Input Field (Stitch style)
+   ============================================================ */
+.stitch-input {
+  width: 100%;
+  padding: 16px 16px 16px 48px;
+  background: var(--bg-card);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+.stitch-input:focus {
+  border-color: var(--primary-container);
+  box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.1);
+}
+.stitch-input::placeholder {
+  color: rgba(107, 122, 143, 0.5);
+}
+
+/* ============================================================
+   Navigation Bottom Bar
+   ============================================================ */
+.bottom-nav-stitch {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface-container-lowest);
+  border-top: 1px solid var(--divider);
+  z-index: 100;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 64px;
+  padding: 0 8px;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.nav-item-stitch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 4px 16px;
+  border-radius: var(--radius-lg);
+}
+.nav-item-stitch:active {
+  transform: scale(0.9);
+}
+.nav-item-stitch--active {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  box-shadow: 0 2px 8px rgba(253, 136, 91, 0.2);
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Background ambient glow */
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+.ambient-glow::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: -10%;
+  width: 40%;
+  height: 40%;
+  background: rgba(171, 53, 0, 0.05);
+  border-radius: 50%;
+  filter: blur(100px);
+}
+.ambient-glow::after {
+  content: '';
+  position: absolute;
+  bottom: 10%;
+  right: -10%;
+  width: 50%;
+  height: 50%;
+  background: rgba(253, 136, 91, 0.05);
+  border-radius: 50%;
+  filter: blur(120px);
+}

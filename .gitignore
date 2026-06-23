@@ -1,0 +1,50 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.sln.docstates
+*.userprefs
+**/Migrations/*
+
+# Node
+node_modules/
+dist/
+.cache/
+*.tsbuildinfo
+
+# Vue
+*.local
+
+# Capacitor
+src/mobile/android/
+src/mobile/ios/
+src/mobile/capacitor.config.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker
+docker-data/
+
+# Environment
+.env
+.env.local
+*.env
+
+# Claude
+.claude/
+
+# Temp
+temp_fix.sql
